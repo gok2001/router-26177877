@@ -6,8 +6,7 @@ import Cadastro from './pages/Cadastro.jsx'
 import Visualizacao from './pages/Visualizacao.jsx'
 import NaoEncontrada from './pages/NaoEncontrada.jsx'
 
-const nomeSistema = 'Horta comunitária'
-const title = 'Visualização de canteiros'
+const title = 'Horta comunitária'
 const registrosIniciais = [
   { id: 1, cultura: 'Tomate', area: 3.5, estacao: 'Verão', responsavel: 'RA 26177877' },
   { id: 2, cultura: 'Couve', area: 2, estacao: 'Inverno', responsavel: 'Equipe de sábado' },
@@ -25,9 +24,9 @@ export default function App() {
 
   return (
     <>
-      <Navbar nomeSistema={nomeSistema} quantidade={quantidade} />
+      <Navbar nomeSistema={title} quantidade={quantidade} />
       <Routes>
-        <Route path="/" element={<Home nomeSistema={nomeSistema} quantidade={quantidade} />} />
+        <Route path="/" element={<Home nomeSistema={title} quantidade={quantidade} />} />
         <Route path="/canteiros/novo" element={<Cadastro adicionarRegistro={adicionarRegistro} />} />
         <Route path="/canteiros" element={<Visualizacao title={title} registros={registros} />} />
         <Route path="*" element={<NaoEncontrada />} />

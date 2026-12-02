@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { estacoes } from '../estacoes.js'
 import './Cadastro.css'
 
 const limiteCultura = 30
-const estacoes = ['Verão', 'Inverno', 'Ano todo']
 
 // O App fornece adicionarRegistro. Cada campo é controlado pelo estado local do formulário.
 export default function Cadastro({ adicionarRegistro }) {

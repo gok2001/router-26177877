@@ -1,0 +1,33 @@
+.visualizacao {
+  max-width: 64rem;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+}
+
+.visualizacao section {
+  margin-top: 2rem;
+  border-top: 1px solid #ccc;
+}
+
+.lista-canteiros {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.lista-canteiros li {
+  padding: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 0.4rem;
+  overflow-wrap: anywhere;
+}
+
+.lista-canteiros h3 {
+  margin: 0 0 0.75rem;
+}
+
+.lista-canteiros p {
+  margin: 0.35rem 0;
+}
