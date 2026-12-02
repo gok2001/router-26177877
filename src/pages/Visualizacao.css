@@ -1,3 +1,30 @@
+.busca-cultura label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+.controles-busca {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  max-width: 36rem;
+}
+
+.controles-busca input {
+  flex: 1 1 16rem;
+  min-width: 0;
+  padding: 0.65rem;
+  border: 1px solid #829689;
+  border-radius: 0.5rem;
+  font: inherit;
+  color: inherit;
+}
+
+.controles-busca input:focus-visible {
+  outline-color: var(--cor-principal);
+}
+
 .visualizacao section {
   margin-top: 2rem;
   border-top: 1px solid var(--borda);

@@ -33,6 +33,8 @@ A navbar destaca a rota ativa. O rodapé identifica o aluno e o RA em todas as p
 
 **O3 — Remoção de registros.** Cada card tem um botão Remover. Ao confirmar a remoção, a visualização passa o ID à função `removerRegistro` do App. A função usa `filter` para atualizar o estado, e os contadores passam a refletir o total restante. Cancelar mantém o canteiro na lista.
 
+**O5 — Busca por cultura.** Na visualização, digitar parte do nome de uma cultura filtra os cards por estação e mostra a quantidade encontrada em relação ao total. A busca ignora maiúsculas, minúsculas e espaços nas extremidades do termo. O botão **Limpar busca** restaura todos os grupos. O texto da busca fica no estado local da página.
+
 ## Como executar
 
 O projeto usa React, React Router, JavaScript com JSX e CSS puro. O Vite fornece o servidor de desenvolvimento e gera o build. O Oxlint verifica o código.
