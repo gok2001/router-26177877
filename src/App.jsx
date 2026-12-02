@@ -5,6 +5,7 @@ import Footer from './components/Footer.jsx'
 import Home from './pages/Home.jsx'
 import Cadastro from './pages/Cadastro.jsx'
 import Visualizacao from './pages/Visualizacao.jsx'
+import Detalhes from './pages/Detalhes.jsx'
 import NaoEncontrada from './pages/NaoEncontrada.jsx'
 
 const title = 'Horta comunitária — Guilherme'
@@ -32,6 +33,7 @@ export default function App() {
         <Route path="/" element={<Home nomeSistema={title} nomeCompleto={nomeCompleto} quantidade={quantidade} />} />
         <Route path="/canteiros/novo" element={<Cadastro adicionarRegistro={adicionarRegistro} />} />
         <Route path="/canteiros" element={<Visualizacao title={title} registros={registros} />} />
+        <Route path="/canteiros/:id" element={<Detalhes registros={registros} />} />
         <Route path="*" element={<NaoEncontrada />} />
       </Routes>
       <Footer nomeCompleto={nomeCompleto} ra={ra} />

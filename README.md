@@ -24,11 +24,12 @@ O RA é **26177877**. Os resultados abaixo são os parâmetros individuais forne
 | `/` | Home | Identifica o sistema e o aluno, mostra o total e oferece atalhos para cadastrar e consultar. |
 | `/canteiros/novo` | Cadastro | Recebe os quatro campos obrigatórios, mostra o contador de Cultura e valida a área positiva, inclusive decimal. |
 | `/canteiros` | Visualização | Mostra o total e os cards por estação. Indica grupos vazios e oferece um link de cadastro quando a horta está vazia. |
+| `/canteiros/:id` | Detalhes do canteiro | Exibe o identificador e os quatro campos do registro, com retorno à visualização. Informa quando o ID não existe. |
 | `*` | Página não encontrada | Apresenta o caminho solicitado e um link para a Home. |
 
 A navbar destaca a rota ativa. O rodapé identifica o aluno e o RA em todas as páginas.
 
-**Funcionalidades opcionais implementadas:** nenhuma.
+**O2 — Página de detalhes.** Cada card abre os detalhes do canteiro por clique ou pela tecla Enter quando recebe foco. A página usa `useParams` para ler o ID na URL e `find` para localizar o registro no array recebido do App.
 
 ## Como executar
 

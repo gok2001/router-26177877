@@ -11,7 +11,11 @@
   list-style: none;
 }
 
-.lista-canteiros li {
+.card-canteiro {
+  display: block;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
   padding: 1rem;
   border: 1px solid var(--borda);
   border-top: 3px solid var(--cor-principal);
@@ -20,7 +24,14 @@
   overflow-wrap: anywhere;
 }
 
+.card-canteiro:hover,
+.card-canteiro:focus-visible {
+  background: var(--folha-clara);
+  border-color: var(--cor-principal);
+}
+
 .lista-canteiros h3 {
+  text-decoration: underline;
   margin: 0 0 0.75rem;
 }
 

@@ -26,10 +26,12 @@ export default function Visualizacao({ title, registros }) {
                   {/* map cria um card por registro. A key identifica o mesmo canteiro nas atualizações. */}
                   {canteiros.map(registro => (
                     <li key={registro.id}>
-                      <h3>{registro.cultura}</h3>
-                      <p>Área: {registro.area} m²</p>
-                      <p>Estação: {registro.estacao}</p>
-                      <p>Responsável: {registro.responsavel}</p>
+                      <Link className="card-canteiro" to={`/canteiros/${registro.id}`}>
+                        <h3>{registro.cultura}</h3>
+                        <p>Área: {registro.area} m²</p>
+                        <p>Estação: {registro.estacao}</p>
+                        <p>Responsável: {registro.responsavel}</p>
+                      </Link>
                     </li>
                   ))}
                 </ul>
