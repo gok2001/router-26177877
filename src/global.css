@@ -1,0 +1,85 @@
+:root {
+  --cor-principal: hsl(157, 60%, 35%);
+  --borda: #ccd9ce;
+  --folha-clara: #e9f2e8;
+  color: #20362b;
+  background: #f6f8f3;
+  font-family: "Source Sans 3", system-ui, sans-serif;
+  line-height: 1.55;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  width: min(100% - 2rem, 64rem);
+  margin: clamp(1.5rem, 5vw, 4rem) auto;
+  overflow-wrap: anywhere;
+}
+
+h1, h2, h3 {
+  font-family: "Spectral", Georgia, serif;
+  line-height: 1.15;
+}
+h1 { margin: 0 0 1rem; font-size: clamp(2rem, 5vw, 3.5rem); }
+a { color: #185b42; text-underline-offset: 0.2em; }
+a:hover { color: #103e2c; }
+:focus-visible { outline: 3px solid #19563d; outline-offset: 3px; }
+
+.painel, .painel-inicio, .form-cadastro {
+  padding: clamp(1.25rem, 4vw, 3rem);
+  border: 1px solid var(--borda);
+  border-radius: 1rem;
+  background: white;
+}
+.painel-inicio {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  align-items: center;
+  gap: 2rem;
+}
+.total {
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  background: var(--folha-clara);
+  text-align: center;
+  margin: 0;
+}
+.total strong {
+  display: block;
+  font: bold 4rem/1.2 Georgia, serif;
+  color: var(--cor-principal);
+}
+.acoes { display: flex; align-items: center; flex-wrap: wrap; gap: 1.25rem; }
+.botao, button {
+  display: inline-block;
+  padding: 0.65rem 1rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--cor-principal) 85%, #123326);
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+.botao:hover, button:hover { background: #195b42; color: white; }
+footer {
+  margin-top: auto;
+  padding: 1rem max(1rem, calc((100% - 64rem) / 2));
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  background: var(--folha-clara);
+  border-top: 1px solid var(--borda);
+}
+@media (max-width: 42rem) {
+  .painel-inicio { grid-template-columns: 1fr; }
+}

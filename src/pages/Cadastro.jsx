@@ -14,7 +14,7 @@ export default function Cadastro({ adicionarRegistro }) {
   const [erro, setErro] = useState('')
   const navegar = useNavigate()
 
-  // Valida os valores antes de enviar o registro ao App e abrir a visualização.
+  // O envio valida os campos, passa o canteiro ao App e usa a função de useNavigate para abrir a lista.
   function salvar(e) {
     e.preventDefault()
     const areaNumerica = Number(area)

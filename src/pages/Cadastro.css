@@ -1,7 +1,7 @@
 .form-cadastro {
   display: grid;
   gap: 0.4rem;
-  max-width: 28rem;
+  max-width: 34rem;
 }
 
 .form-cadastro label {
@@ -10,11 +10,17 @@
 }
 
 .form-cadastro input,
-.form-cadastro select,
-.form-cadastro button {
+.form-cadastro select {
   padding: 0.5rem;
   font: inherit;
+  color: inherit;
+  background: white;
+  border: 1px solid #829689;
+  border-radius: 0.4rem;
+  width: 100%;
 }
+
+.form-cadastro [role="alert"] { color: #942a25; }
 
 .form-cadastro button {
   justify-self: start;

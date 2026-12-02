@@ -1,12 +1,6 @@
-.visualizacao {
-  max-width: 64rem;
-  margin: 1.5rem auto;
-  padding: 0 1rem;
-}
-
 .visualizacao section {
   margin-top: 2rem;
-  border-top: 1px solid #ccc;
+  border-top: 1px solid var(--borda);
 }
 
 .lista-canteiros {
@@ -19,8 +13,10 @@
 
 .lista-canteiros li {
   padding: 1rem;
-  border: 1px solid #ccc;
-  border-radius: 0.4rem;
+  border: 1px solid var(--borda);
+  border-top: 3px solid var(--cor-principal);
+  background: white;
+  border-radius: 0.75rem;
   overflow-wrap: anywhere;
 }
 

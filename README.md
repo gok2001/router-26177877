@@ -1,0 +1,59 @@
+# Horta comunitária — Guilherme
+
+**Aluno:** Guilherme Orige Kernbichler  
+**RA:** 26177877
+
+Aplicação acadêmica de página única (SPA) para cadastrar canteiros de uma horta comunitária. Cada canteiro tem uma cultura, uma área em metros quadrados, uma estação de cultivo e um responsável.
+
+## Meus parâmetros
+
+O RA é **26177877**. Os resultados abaixo são os parâmetros individuais fornecidos para a atividade.
+
+| Parâmetro | Cálculo | Resultado aplicado |
+|---|---|---|
+| A — Tema | dois ultimos = 77; 77 / 20 = 3, resto 17 | Horta comunitária, slug `canteiros`. Campos Cultura, Área (m²), Estação (Verão, Inverno, Ano todo) e Responsável. |
+| B — Validação | antepenúltimo dígito = 8 | Cultura com até 30 caracteres e contador visível. |
+| C — Visualização | 2 + 6 + 1 + 7 + 7 + 8 + 7 + 7 = 45; 45 / 6 = 7, resto 3 | Canteiros agrupados por estação, com um subtítulo para cada opção. |
+| D — Navbar | quarto do final = 7; 7 / 4 = 1, resto 3 | Nome à esquerda, links à direita e quantidade junto ao link Canteiros. |
+| Cor | três últimos = 877; 877 / 360 = 2, resto 157 | `hsl(157, 60%, 35%)` |
+
+## Funcionalidades e rotas
+
+| Rota | Página | Função |
+|---|---|---|
+| `/` | Home | Identifica o sistema e o aluno, mostra o total e oferece atalhos para cadastrar e consultar. |
+| `/canteiros/novo` | Cadastro | Recebe os quatro campos obrigatórios, mostra o contador de Cultura e valida a área positiva, inclusive decimal. |
+| `/canteiros` | Visualização | Mostra o total e os cards por estação. Indica grupos vazios e oferece um link de cadastro quando a horta está vazia. |
+| `*` | Página não encontrada | Apresenta o caminho solicitado e um link para a Home. |
+
+A navbar destaca a rota ativa. O rodapé identifica o aluno e o RA em todas as páginas.
+
+**Funcionalidades opcionais implementadas:** nenhuma.
+
+## Como executar
+
+O projeto usa React, React Router, JavaScript com JSX e CSS puro. O Vite fornece o servidor de desenvolvimento e gera o build. O Oxlint verifica o código.
+
+Use Node.js 22.12 ou superior com npm. Na raiz do repositório, instale as versões registradas em `package-lock.json` e inicie o servidor.
+
+```bash
+npm ci
+npm run dev
+```
+
+Abra o endereço local indicado pelo Vite. Para conferir o código, gerar a versão de produção em `dist/` e servi-la localmente, execute:
+
+```bash
+npm run lint
+npm run build
+npm run preview
+```
+
+## Arquitetura e fluxo de dados
+
+`main.jsx` monta o React no único `index.html` e envolve o `App` com `BrowserRouter`. Em `App.jsx`, `Routes` seleciona a página. A navbar e o rodapé ficam fora das rotas e acompanham a navegação.
+
+1. O `App` inicializa o estado com três canteiros e calcula a quantidade por `registros.length`. Essa quantidade chega à Home e à navbar via props.
+2. No cadastro, cada campo acompanha um estado local. Ao salvar, o formulário evita o envio tradicional, valida os valores, converte a área em número e cria o registro com um ID de `Date.now()`.
+3. O cadastro entrega o objeto à função `adicionarRegistro` recebida do `App`. A função acrescenta o canteiro com spread em uma atualização funcional do estado. Em seguida, `useNavigate` abre a visualização.
+4. A visualização recebe o nome do sistema e o array atualizado via props. Percorre as estações com `map`, seleciona os canteiros com `filter` e usa o ID como chave de cada card. A navegação preserva os registros em memória. Recarregar a página restaura os três exemplos.
