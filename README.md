@@ -35,6 +35,8 @@ A navbar destaca a rota ativa. O rodapé identifica o aluno e o RA em todas as p
 
 **O5 — Busca por cultura.** Na visualização, digitar parte do nome de uma cultura filtra os cards por estação e mostra a quantidade encontrada em relação ao total. A busca ignora maiúsculas, minúsculas e espaços nas extremidades do termo. O botão **Limpar busca** restaura todos os grupos. O texto da busca fica no estado local da página.
 
+**O6 — Persistência dos registros.** Os canteiros ficam salvos no `localStorage` do navegador, sem backend ou banco de dados. Cadastros e remoções permanecem após F5 no mesmo navegador e endereço da aplicação. Ao remover o último canteiro, a lista vazia também fica salva. Se a chave `horta-comunitaria-26177877.canteiros` for apagada, os três exemplos voltam na próxima inicialização.
+
 ## Como executar
 
 O projeto usa React, React Router, JavaScript com JSX e CSS puro. O Vite fornece o servidor de desenvolvimento e gera o build. O Oxlint verifica o código.
@@ -58,7 +60,8 @@ npm run preview
 
 `main.jsx` monta o React no único `index.html` e envolve o `App` com `BrowserRouter`. Em `App.jsx`, `Routes` seleciona a página. A navbar e o rodapé ficam fora das rotas e acompanham a navegação.
 
-1. O `App` inicializa o estado com três canteiros e calcula a quantidade por `registros.length`. Essa quantidade chega à Home e à navbar via props.
+1. Ao inicializar o estado, o `App` lê a chave do projeto e converte seu conteúdo com `JSON.parse`. Se a chave estiver ausente, a leitura falhar ou os dados forem inválidos, usa os três canteiros de exemplo. A quantidade calculada por `registros.length` chega à Home e à navbar via props.
 2. No cadastro, cada campo acompanha um estado local. Ao salvar, o formulário evita o envio tradicional, valida os valores, converte a área em número e cria o registro com um ID de `Date.now()`.
 3. O cadastro entrega o objeto à função `adicionarRegistro` recebida do `App`. A função acrescenta o canteiro com spread em uma atualização funcional do estado. Em seguida, `useNavigate` abre a visualização.
-4. A visualização recebe o nome do sistema e o array atualizado via props. Percorre as estações com `map`, seleciona os canteiros com `filter` e usa o ID como chave de cada card. A navegação preserva os registros em memória. Recarregar a página restaura os três exemplos.
+4. A visualização recebe o nome do sistema e o array atualizado via props. Percorre as estações com `map`, seleciona os canteiros com `filter` e usa o ID como chave de cada card.
+5. Um `useEffect` com a dependência `[registros]` grava o array com `JSON.stringify` e `localStorage.setItem` na montagem e após cada alteração dos registros. Se o navegador impedir a gravação, o aplicativo continua funcionando em memória.
