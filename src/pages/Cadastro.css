@@ -1,0 +1,22 @@
+.form-cadastro {
+  display: grid;
+  gap: 0.4rem;
+  max-width: 28rem;
+}
+
+.form-cadastro label {
+  margin-top: 0.5rem;
+  font-weight: bold;
+}
+
+.form-cadastro input,
+.form-cadastro select,
+.form-cadastro button {
+  padding: 0.5rem;
+  font: inherit;
+}
+
+.form-cadastro button {
+  justify-self: start;
+  margin-top: 0.75rem;
+}

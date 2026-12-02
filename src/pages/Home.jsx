@@ -1,4 +1,10 @@
-// O App exibe esta página quando o caminho é /. Por enquanto, ela não recebe props.
-export default function Home() {
-  return <h1>Horta comunitária</h1>
+// O App fornece o nome do sistema e a quantidade calculada a partir dos registros.
+export default function Home({ nomeSistema, quantidade }) {
+  return (
+    <main>
+      <h1>{nomeSistema}</h1>
+      <p>Nome do aluno: Guilherme</p>
+      <p>Canteiros cadastrados: {quantidade}</p>
+    </main>
+  )
 }
