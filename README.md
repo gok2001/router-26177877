@@ -29,7 +29,9 @@ O RA é **26177877**. Os resultados abaixo são os parâmetros individuais forne
 
 A navbar destaca a rota ativa. O rodapé identifica o aluno e o RA em todas as páginas.
 
-**O2 — Página de detalhes.** Cada card abre os detalhes do canteiro por clique ou pela tecla Enter quando recebe foco. A página usa `useParams` para ler o ID na URL e `find` para localizar o registro no array recebido do App.
+**O2 — Página de detalhes.** O link na área de dados de cada card abre os detalhes do canteiro por clique ou pela tecla Enter quando recebe foco. A página usa `useParams` para ler o ID na URL e `find` para localizar o registro no array recebido do App.
+
+**O3 — Remoção de registros.** Cada card tem um botão Remover. Ao confirmar a remoção, a visualização passa o ID à função `removerRegistro` do App. A função usa `filter` para atualizar o estado, e os contadores passam a refletir o total restante. Cancelar mantém o canteiro na lista.
 
 ## Como executar
 

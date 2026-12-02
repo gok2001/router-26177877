@@ -26,13 +26,21 @@ export default function App() {
     setRegistros(atuais => [...atuais, novoRegistro])
   }
 
+  // filter cria um novo array a partir do estado mais recente, excluindo apenas o ID escolhido.
+  function removerRegistro(id) {
+    setRegistros(atuais => atuais.filter(registro => registro.id !== id))
+  }
+
   return (
     <>
       <Navbar nomeSistema={title} quantidade={quantidade} />
       <Routes>
         <Route path="/" element={<Home nomeSistema={title} nomeCompleto={nomeCompleto} quantidade={quantidade} />} />
         <Route path="/canteiros/novo" element={<Cadastro adicionarRegistro={adicionarRegistro} />} />
-        <Route path="/canteiros" element={<Visualizacao title={title} registros={registros} />} />
+        <Route
+          path="/canteiros"
+          element={<Visualizacao title={title} registros={registros} removerRegistro={removerRegistro} />}
+        />
         <Route path="/canteiros/:id" element={<Detalhes registros={registros} />} />
         <Route path="*" element={<NaoEncontrada />} />
       </Routes>

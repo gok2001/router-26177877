@@ -2,8 +2,14 @@ import { Link } from 'react-router-dom'
 import { estacoes } from '../estacoes.js'
 import './Visualizacao.css'
 
-// O App fornece o nome do sistema e os registros atuais a cada renderização.
-export default function Visualizacao({ title, registros }) {
+// O App fornece o título, os registros e a função que atualiza a lista após a confirmação.
+export default function Visualizacao({ title, registros, removerRegistro }) {
+  function confirmarRemocao(registro) {
+    if (window.confirm(`Remover o canteiro de ${registro.cultura}?`)) {
+      removerRegistro(registro.id)
+    }
+  }
+
   return (
     <main className="visualizacao">
       <p>{title}</p>
@@ -25,13 +31,21 @@ export default function Visualizacao({ title, registros }) {
                 <ul className="lista-canteiros">
                   {/* map cria um card por registro. A key identifica o mesmo canteiro nas atualizações. */}
                   {canteiros.map(registro => (
-                    <li key={registro.id}>
-                      <Link className="card-canteiro" to={`/canteiros/${registro.id}`}>
+                    <li key={registro.id} className="card-canteiro">
+                      <Link className="link-detalhes" to={`/canteiros/${registro.id}`}>
                         <h3>{registro.cultura}</h3>
                         <p>Área: {registro.area} m²</p>
                         <p>Estação: {registro.estacao}</p>
                         <p>Responsável: {registro.responsavel}</p>
                       </Link>
+                      <button
+                        type="button"
+                        className="botao-remover"
+                        aria-label={`Remover canteiro de ${registro.cultura}`}
+                        onClick={() => confirmarRemocao(registro)}
+                      >
+                        Remover
+                      </button>
                     </li>
                   ))}
                 </ul>
