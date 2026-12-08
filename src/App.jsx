@@ -60,7 +60,7 @@ export default function App() {
 
   // A função recebe o array mais recente e usa spread para criar outro, preservando o anterior.
   function adicionarRegistro(novoRegistro) {
-    console.log("Registro recebido no App:" + novoRegistro);
+    console.log("Registro recebido no App:", novoRegistro);
 
     setRegistros(atuais => [...atuais, novoRegistro])
   }
